@@ -1,0 +1,12 @@
+ru:
+  application:
+    navbar:
+      title: "Свежайшие новости"
+      worldnews:  "Мировые новости"
+      today: "Сегодняшние"
+      sendusatip: "Предложить новость"
+      admin: "Админ"
+      login: "Войти"
+      exit: "Выйти"
+      signup: "Регистрация"
+ 

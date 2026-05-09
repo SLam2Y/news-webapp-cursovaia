@@ -1,0 +1,92 @@
+body {
+  margin: 15px;
+  padding: 0;
+}
+
+header{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  justify-content: space-between;
+  height:130px;
+  font-weight: 700;
+  background-color: rgb(217, 231, 249);
+  margin-bottom: 30px;
+  padding: 10px;
+  border-radius: 7px;
+  color: rgb(42, 36, 36);
+}
+a {
+  color: inherit;         /* убирает синий цвет */
+  text-decoration: none;  /* убирает подчёркивание */
+  
+}
+a:hover {
+  text-decoration: underline; /* или свой эффект */
+}
+.linkH1Header{
+  text-decoration: none;
+}
+h1 a:visited,
+h1 a:hover,
+h1 a:active {
+  text-decoration: none;
+}
+ul{
+  margin-right: 100px;
+}
+
+
+.headerList{
+  list-style-type: none;
+  
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+main{
+  width: 100%;       /* ширина контейнера */
+  height: 600px;     /* высота контейнера, можно менять */
+  overflow: hidden;  /* обрезаем лишнее */
+}
+.full-image {
+  width: 100%;       /* растягиваем по ширине */
+  height: 100%;      /* растягиваем по высоте */
+  object-fit: cover; /* сохраняем пропорции и заполняем полностью */
+}
+
+.alert {
+  position: absolute;
+  right: 0;
+  width: 600px;
+  height: 70px;
+  background-color: #d4edda;
+  color: #155724;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+.login-Conteiner{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+   
+  width: 100%;
+}
+
+.admin-conteiner{
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  
+  box-sizing: border-box;
+}
+input {
+  flex: 1; /* растягивается на оставшееся место */
+}
+
+

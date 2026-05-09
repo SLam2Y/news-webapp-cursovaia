@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh News — Классическая газета</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:wght@300;400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --dark: #1a1a1a;
+      --gray: #555555;
+      --light-gray: #f5f5f0;
+      --border: #cccccc;
+      --red: #c0392b;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--black);
+      color: #aaa;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #aaa; text-decoration: none; margin-left: 14px; }
+    .top-bar a:hover { color: white; }
+    .lang-toggle { display: flex; gap: 4px; }
+    .lang-toggle span {
+      padding: 2px 7px;
+      border: 1px solid #555;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .lang-toggle span.active { background: white; color: black; border-color: white; }
+
+    /* MASTHEAD */
+    .masthead {
+      border-bottom: 3px double var(--black);
+      padding: 20px 24px 16px;
+      text-align: center;
+    }
+    .masthead-date {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .masthead-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .masthead-subtitle {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 6px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* NAV */
+    nav {
+      border-top: 1px solid var(--black);
+      border-bottom: 1px solid var(--black);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 0; }
+    .nav-links a {
+      color: var(--black);
+      text-decoration: none;
+      padding: 4px 14px;
+      border-right: 1px solid var(--border);
+    }
+    .nav-links a:first-child { border-left: 1px solid var(--border); }
+    .nav-links a:hover { background: var(--black); color: white; }
+    .nav-auth { display: flex; gap: 12px; }
+    .nav-auth a { color: var(--gray); text-decoration: none; font-size: 12px; }
+    .nav-auth a:hover { color: var(--black); }
+    .btn-tip {
+      background: var(--red);
+      color: white !important;
+      padding: 5px 12px;
+      font-size: 11px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* BREAKING */
+    .breaking-bar {
+      background: var(--red);
+      color: white;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .breaking-label {
+      background: white;
+      color: var(--red);
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* MAIN LAYOUT */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      margin-top: 24px;
+    }
+
+    /* HERO ARTICLE */
+    .hero-article {
+      grid-column: 1 / 3;
+      padding-right: 24px;
+      border-right: 1px solid var(--border);
+    }
+    .hero-article .category {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .hero-article h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero-article .lead {
+      font-size: 17px;
+      color: var(--gray);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+    .hero-img {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(135deg, #2c3e50, #4a6fa5);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 14px;
+      font-family: 'Source Sans 3', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .meta {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .article-body { font-size: 15px; line-height: 1.75; color: #333; }
+    .article-body p + p { margin-top: 12px; }
+
+    /* SIDEBAR */
+    .sidebar {
+      padding-left: 24px;
+    }
+    .sidebar-section { margin-bottom: 28px; }
+    .sidebar-title {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .sidebar-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-item:last-child { border-bottom: none; }
+    .sidebar-item .cat {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--red);
+    }
+    .sidebar-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-top: 3px;
+    }
+    .sidebar-item .time {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      color: #999;
+      margin-top: 3px;
+    }
+
+    /* BOTTOM GRID */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 3px double var(--border);
+    }
+    .card-article .cat {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .card-img {
+      width: 100%;
+      height: 160px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      font-family: 'Source Sans 3', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .card-img.img1 { background: linear-gradient(135deg, #1a3a2a, #2d6a4f); }
+    .card-img.img2 { background: linear-gradient(135deg, #3d1a1a, #9b2226); }
+    .card-img.img3 { background: linear-gradient(135deg, #1a2a3d, #264d73); }
+    .card-img.img4 { background: linear-gradient(135deg, #2d2d1a, #6b6b00); }
+    .card-article h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .card-article p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: #aaa;
+      margin-top: 40px;
+      padding: 32px 24px 20px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #333;
+    }
+    footer h4 {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    footer p { font-size: 13px; line-height: 1.6; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 6px; }
+    footer ul a { color: #aaa; text-decoration: none; font-size: 13px; }
+    footer ul a:hover { color: white; }
+    footer .footer-col h5 {
+      color: white;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 16px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>Пятница, 8 мая 2026 г.</span>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <div class="lang-toggle">
+        <span class="active">RU</span>
+        <span>EN</span>
+      </div>
+      <a href="#">Войти</a>
+      <a href="#">Регистрация</a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-date">Основана в 2024 году · Свежайшие новости каждый час</div>
+    <div class="masthead-title">Fresh News</div>
+    <div class="masthead-subtitle">Свежайшие новости · Независимое издание</div>
+  </header>
+
+  <nav>
+    <div class="nav-links">
+      <a href="#">Главная</a>
+      <a href="#">Мировые новости</a>
+      <a href="#">Сегодня</a>
+      <a href="#">Технологии</a>
+      <a href="#">Экономика</a>
+      <a href="#">Культура</a>
+    </div>
+    <div class="nav-auth">
+      <a href="#" class="btn-tip">+ Предложить новость</a>
+    </div>
+  </nav>
+
+  <div class="breaking-bar">
+    <span class="breaking-label">Срочно</span>
+    <span>Мировые лидеры соберутся на экстренном саммите в Женеве для обсуждения глобальной климатической повестки</span>
+  </div>
+
+  <div class="container">
+    <div class="main-grid">
+
+      <article class="hero-article">
+        <div class="category">Мировые новости</div>
+        <h1>Международный саммит по климату открылся в Женеве при рекордном участии стран</h1>
+        <div class="meta">Автор: Анна Петрова · 8 мая 2026, 18:30 · 4 мин чтения</div>
+        <div class="hero-img">[ главное фото ]</div>
+        <p class="lead">Более 150 государств направили своих представителей на беспрецедентную встречу, целью которой является выработка нового соглашения по сокращению выбросов.</p>
+        <div class="article-body">
+          <p>Открытие форума сопровождалось многотысячными демонстрациями у стен дворца наций. Участники акции держали плакаты на десятках языков, призывая правительства к немедленным действиям.</p>
+          <p>Генеральный секретарь ООН в своём вступительном слове назвал происходящее «последним шансом для цивилизации» и призвал отказаться от политических разногласий ради общего будущего.</p>
+          <p>Ожидается, что ключевые решения будут приняты в пятницу вечером по результатам закрытых переговоров между крупнейшими экономиками мира.</p>
+        </div>
+      </article>
+
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-title">Главное сегодня</div>
+          <div class="sidebar-item">
+            <div class="cat">Технологии</div>
+            <h3>ИИ-система впервые самостоятельно разработала прорывной препарат</h3>
+            <div class="time">2 часа назад</div>
+          </div>
+          <div class="sidebar-item">
+            <div class="cat">Экономика</div>
+            <h3>Центробанк снизил ключевую ставку до рекордного уровня за 10 лет</h3>
+            <div class="time">4 часа назад</div>
+          </div>
+          <div class="sidebar-item">
+            <div class="cat">Спорт</div>
+            <h3>Сборная России вышла в финал чемпионата Европы по хоккею</h3>
+            <div class="time">6 часов назад</div>
+          </div>
+          <div class="sidebar-item">
+            <div class="cat">Культура</div>
+            <h3>Нобелевский лауреат по литературе объявил о выходе нового романа</h3>
+            <div class="time">Вчера</div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-title">Предложите новость</div>
+          <p style="font-family:'Source Sans 3',sans-serif; font-size:13px; color:#555; line-height:1.6; margin-bottom:12px;">
+            Знаете о важном событии? Поделитесь информацией с редакцией — вместе мы делаем новости.
+          </p>
+          <a href="#" style="display:block; background:#c0392b; color:white; text-align:center; padding:10px; font-family:'Source Sans 3',sans-serif; font-size:13px; font-weight:600; text-decoration:none; letter-spacing:1px; text-transform:uppercase;">Написать в редакцию</a>
+        </div>
+      </aside>
+
+    </div>
+
+    <div class="bottom-grid">
+      <article class="card-article">
+        <div class="cat">Технологии</div>
+        <div class="card-img img1">[ фото ]</div>
+        <h3>Квантовые компьютеры стали доступны малому бизнесу через облако</h3>
+        <p>Стартап из Петербурга запустил первый в России сервис квантовых вычислений по подписке.</p>
+      </article>
+      <article class="card-article">
+        <div class="cat">Политика</div>
+        <div class="card-img img2">[ фото ]</div>
+        <h3>Парламент принял закон о цифровом рубле: что изменится для граждан</h3>
+        <p>Эксперты расходятся во мнениях о последствиях введения государственной криптовалюты.</p>
+      </article>
+      <article class="card-article">
+        <div class="cat">Наука</div>
+        <div class="card-img img3">[ фото ]</div>
+        <h3>Телескоп «Спектр-РГ» обнаружил новый класс чёрных дыр в центре галактики</h3>
+        <p>Открытие может пересмотреть фундаментальные теории о формировании Вселенной.</p>
+      </article>
+      <article class="card-article">
+        <div class="cat">Общество</div>
+        <div class="card-img img4">[ фото ]</div>
+        <h3>Москва заняла первое место среди мегаполисов по качеству городской среды</h3>
+        <p>В рейтинге учитывались доступность транспорта, экология и социальная инфраструктура.</p>
+      </article>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Fresh News</h4>
+        <p>Независимое издание, основанное в 2024 году. Мы освещаем главные события России и мира оперативно и беспристрастно.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Разделы</h5>
+        <ul>
+          <li><a href="#">Мировые новости</a></li>
+          <li><a href="#">Технологии</a></li>
+          <li><a href="#">Экономика</a></li>
+          <li><a href="#">Культура</a></li>
+          <li><a href="#">Спорт</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Редакция</h5>
+        <ul>
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Предложить новость</a></li>
+          <li><a href="#">Реклама</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Аккаунт</h5>
+        <ul>
+          <li><a href="#">Войти</a></li>
+          <li><a href="#">Регистрация</a></li>
+          <li><a href="#">Личный кабинет</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fresh News. Все права защищены.</span>
+      <span>Политика конфиденциальности · Условия использования</span>
+    </div>
+  </footer>
+
+</body>
+</html>

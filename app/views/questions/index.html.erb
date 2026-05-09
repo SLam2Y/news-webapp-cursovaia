@@ -1,0 +1,15 @@
+<% content_for :title, "Questions" %>
+
+<h1>Questions</h1>
+
+<div id="questions">
+  <% @questions.each do |question| %>
+    <%= render question %>
+    <p>
+      <%= link_to question.title, question_path(question, locale: I18n.locale) %>
+
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New question", new_question_path %>

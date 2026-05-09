@@ -1,0 +1,62 @@
+<%= javascript_include_tag "pages/questions", type: "module" %>
+<%= form_with(model: question) do |form| %>
+  <% if question.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(question.errors.count, "error") %> prohibited this question from being saved:</h2>
+      <ul>
+        <% question.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- string -->
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title ,
+    pattern: "[a-zA-Z ]+",
+    oninvalid: "this.setCustomValidity('Только буквы, без цифр.')",
+    oninput: "this.setCustomValidity('')"
+    %>
+  </div>
+
+  <!-- integer -->
+  <div>
+    <%= form.label :difficulty %>
+    <%= form.number_field :difficulty ,
+    pattern: "//d+",
+    oninvalid: "this.setCustomValidity('Только цифры и числа 0-9')",
+    oninput: "this.setCustomValidity('')"
+    %>
+  </div>
+
+  <!-- float -->
+  <div>
+    <%= form.label :score %>
+    <%= form.number_field :score, step: 0.01 %>
+
+  </div>
+
+  <!-- boolean -->
+  <div>
+    <%= form.label :active %>
+    <%= form.check_box :active %>
+  </div>
+
+  <!-- char (string длиной 1) -->
+<div>
+  <%= form.label :code %>
+  <%= form.text_field :code,
+        maxlength: 1,
+        pattern: "\\d",
+        oninvalid: "this.setCustomValidity('Только цифры 0-9')",
+        oninput: "this.setCustomValidity('')"
+  %>
+</div>
+
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

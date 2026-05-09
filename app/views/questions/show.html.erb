@@ -1,0 +1,10 @@
+<%= render @question %>
+<div>
+<% if current_user.admin? || @question.user == current_user %><div>
+  <%= link_to "Edit this question", edit_question_path(@question) %> |
+  <%= button_to "Destroy this question", @question, method: :delete %>
+
+
+<%= link_to "Back to questions", questions_path %>
+<% end %>
+</div>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh News — Журнальный стиль</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1008;
+      --deep: #2c1810;
+      --muted: #7a6a5a;
+      --light: #f7f4ef;
+      --cream: #fdfbf7;
+      --border: #e8e0d4;
+      --accent: #c45c1a;
+      --gold: #c8922a;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* TOP STRIPE */
+    .top-stripe {
+      background: var(--ink);
+      height: 3px;
+    }
+    .top-info {
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .top-info a { color: var(--muted); margin-left: 16px; }
+    .top-info a:hover { color: var(--ink); }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-switch span {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .lang-switch span.active { border-color: var(--ink); }
+
+    /* MASTHEAD */
+    .masthead {
+      padding: 28px 40px 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--ink);
+    }
+    .masthead-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .masthead-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 88px;
+      font-weight: 700;
+      letter-spacing: -3px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .masthead-tagline {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* NAV */
+    .main-nav {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .nav-links { display: flex; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.15s;
+    }
+    .nav-links a:first-child { border-left: 1px solid rgba(255,255,255,0.08); }
+    .nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,0.07); }
+    .nav-right { display: flex; gap: 12px; align-items: center; }
+    .nav-right a { color: rgba(255,255,255,0.6); font-size: 12px; letter-spacing: 1px; }
+    .nav-right a:hover { color: white; }
+    .btn-nav-tip {
+      background: var(--accent);
+      color: white !important;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* FEATURED */
+    .featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .featured-main {
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-bg {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      background: linear-gradient(160deg, #1a0a00 0%, #3d1f0d 40%, #c45c1a 100%);
+      display: flex;
+      align-items: flex-end;
+    }
+    .featured-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 36px 36px 32px;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+    }
+    .featured-cat {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+    }
+    .featured-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .featured-lead {
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 480px;
+      margin-bottom: 14px;
+    }
+    .featured-meta {
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+    }
+
+    .featured-right {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+    .featured-sub {
+      flex: 1;
+      padding: 28px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .featured-sub:last-child { border-bottom: none; }
+    .sub-img {
+      width: 100%;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .si1 { background: linear-gradient(135deg, #0a1a3d, #1e3a7a); }
+    .si2 { background: linear-gradient(135deg, #0a2a1a, #1a6645); }
+    .sub-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sub-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .sub-lead { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .sub-meta { font-size: 11px; color: var(--muted); }
+
+    /* SECTION BAR */
+    .section-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      overflow-x: auto;
+      background: var(--cream);
+    }
+    .section-bar a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 16px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .section-bar a:hover { color: var(--ink); }
+    .section-bar a.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* CONTENT */
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 0;
+      max-width: 100%;
+      border-bottom: 1px solid var(--border);
+    }
+    .main-content { padding: 36px 40px; border-right: 1px solid var(--border); }
+    .sidebar { padding: 28px 28px; }
+
+    /* ARTICLE GRID */
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .art-img {
+      width: 100%;
+      height: 180px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .ai1 { background: linear-gradient(135deg, #1a0a2a, #5b21b6); }
+    .ai2 { background: linear-gradient(135deg, #0a2a1a, #166534); }
+    .ai3 { background: linear-gradient(135deg, #2a1a0a, #92400e); }
+    .ai4 { background: linear-gradient(135deg, #0a1a2a, #1e3a5f); }
+    .art-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .art-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .art-lead { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
+    .art-meta { font-size: 11px; color: var(--muted); }
+
+    /* SIDEBAR */
+    .sb-section { margin-bottom: 28px; }
+    .sb-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 14px;
+    }
+    .sb-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .sb-item:last-child { border-bottom: none; }
+    .sb-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .sb-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .sb-item .sb-meta { font-size: 11px; color: var(--muted); }
+
+    /* TIP BOX */
+    .tip-box {
+      background: var(--ink);
+      padding: 24px;
+      color: white;
+      margin-top: 20px;
+    }
+    .tip-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .tip-box p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 14px; }
+    .btn-tip-white {
+      display: block;
+      background: white;
+      color: var(--ink);
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 44px 40px 24px;
+    }
+    .footer-top {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -1px;
+    }
+    .footer-line {
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      margin: 14px auto;
+    }
+    footer p { font-size: 13px; line-height: 1.6; }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 20px;
+    }
+    footer h5 {
+      color: white;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 7px; }
+    footer ul a { font-size: 13px; color: rgba(255,255,255,0.45); }
+    footer ul a:hover { color: white; }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-stripe"></div>
+  <div class="top-info">
+    <span>Пятница, 8 мая 2026 г. · Москва, +18°C</span>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <div class="lang-switch">
+        <span class="active">RU</span>
+        <span>EN</span>
+      </div>
+      <a href="#">Войти</a>
+      <a href="#">Регистрация</a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-eyebrow">Свежайшие новости · Независимое издание</div>
+    <div class="masthead-name">Fresh News</div>
+    <div class="masthead-tagline">Все главные события · Проверенные факты · С 2024 года</div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-links">
+      <a href="#" class="active">Главная</a>
+      <a href="#">Мировые новости</a>
+      <a href="#">Сегодня</a>
+      <a href="#">Технологии</a>
+      <a href="#">Экономика</a>
+      <a href="#">Культура</a>
+      <a href="#">Спорт</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn-nav-tip">+ Предложить новость</a>
+      <a href="#">Админ</a>
+    </div>
+  </nav>
+
+  <div class="featured">
+    <div class="featured-main">
+      <div class="featured-bg"></div>
+      <div class="featured-overlay">
+        <div class="featured-cat">Мировые новости</div>
+        <h1 class="featured-title">Исторический климатический пакт: 150 государств подписали соглашение об углеродной нейтральности</h1>
+        <p class="featured-lead">Женевский саммит завершился принятием обязывающего документа, устанавливающего конкретные цели для каждой страны — участницы конференции.</p>
+        <div class="featured-meta">Анна Петрова · 8 мая 2026 · 5 мин чтения</div>
+      </div>
+    </div>
+    <div class="featured-right">
+      <div class="featured-sub">
+        <div class="sub-img si1">[ фото ]</div>
+        <div class="sub-cat">Технологии</div>
+        <div class="sub-title">ИИ-система синтезировала антибиотик нового класса против супербактерий</div>
+        <div class="sub-lead">Препарат показал 94% эффективность против устойчивых штаммов MRSA в клинических испытаниях.</div>
+        <div class="sub-meta">В. Соколов · 3 мин чтения</div>
+      </div>
+      <div class="featured-sub">
+        <div class="sub-img si2">[ фото ]</div>
+        <div class="sub-cat">Экономика</div>
+        <div class="sub-title">Центробанк снизил ключевую ставку до рекордных 5,5% на фоне падения инфляции</div>
+        <div class="sub-lead">Регулятор указывает на успешность монетарной политики и готовится к дальнейшим послаблениям.</div>
+        <div class="sub-meta">М. Иванов · 2 мин чтения</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-bar">
+    <a href="#" class="active">Все темы</a>
+    <a href="#">Политика</a>
+    <a href="#">Технологии</a>
+    <a href="#">Экономика</a>
+    <a href="#">Наука</a>
+    <a href="#">Культура</a>
+    <a href="#">Спорт</a>
+    <a href="#">Общество</a>
+  </div>
+
+  <div class="content">
+    <div class="main-content">
+      <div class="article-grid">
+        <article>
+          <div class="art-img ai1">[ фото ]</div>
+          <div class="art-cat">Технологии</div>
+          <h2 class="art-title">Квантовые вычисления стали доступны малому и среднему бизнесу</h2>
+          <p class="art-lead">Петербургский стартап запустил первый в СНГ облачный квантовый сервис с оплатой по подписке.</p>
+          <div class="art-meta">В. Орлов · 08.05.2026 · 3 мин</div>
+        </article>
+        <article>
+          <div class="art-img ai2">[ фото ]</div>
+          <div class="art-cat">Наука</div>
+          <h2 class="art-title">Телескоп «Спектр-РГ» открыл новый класс сверхмассивных чёрных дыр</h2>
+          <p class="art-lead">Открытие может пересмотреть существующие теории о формировании и эволюции галактик.</p>
+          <div class="art-meta">Е. Громова · 07.05.2026 · 5 мин</div>
+        </article>
+        <article>
+          <div class="art-img ai3">[ фото ]</div>
+          <div class="art-cat">Политика</div>
+          <h2 class="art-title">Государственная Дума одобрила законопроект о введении цифрового рубля</h2>
+          <p class="art-lead">Цифровая валюта появится в обращении к 2027 году — банки начнут интеграцию уже в этом квартале.</p>
+          <div class="art-meta">А. Климова · 08.05.2026 · 4 мин</div>
+        </article>
+        <article>
+          <div class="art-img ai4">[ фото ]</div>
+          <div class="art-cat">Спорт</div>
+          <h2 class="art-title">Российская сборная вышла в финал чемпионата Европы по футболу Евро-2026</h2>
+          <p class="art-lead">В полуфинальном матче команда победила Францию в серии пенальти со счётом 4:3.</p>
+          <div class="art-meta">С. Попов · 08.05.2026 · 2 мин</div>
+        </article>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="sb-section">
+        <div class="sb-title">Самое читаемое</div>
+        <div class="sb-item">
+          <div class="sb-num">01</div>
+          <h3>Биткоин достиг $120 000</h3>
+          <div class="sb-meta">Экономика · 2 ч назад</div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-num">02</div>
+          <h3>ИИ создал антибиотик нового поколения</h3>
+          <div class="sb-meta">Технологии · 1 ч назад</div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-num">03</div>
+          <h3>Россия на финале Евро-2026</h3>
+          <div class="sb-meta">Спорт · 4 ч назад</div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-num">04</div>
+          <h3>Следы жизни найдены на Марсе</h3>
+          <div class="sb-meta">Наука · 6 ч назад</div>
+        </div>
+        <div class="sb-item">
+          <div class="sb-num">05</div>
+          <h3>Цифровой рубль утверждён в Думе</h3>
+          <div class="sb-meta">Политика · 5 ч назад</div>
+        </div>
+      </div>
+      <div class="tip-box">
+        <h3>Предложите новость</h3>
+        <p>Стали свидетелем важного события? Сообщите редакции — мы проверим и расскажем миру.</p>
+        <a href="#" class="btn-tip-white">Написать в редакцию</a>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-name">Fresh News</div>
+      <div class="footer-line"></div>
+      <p>Независимое издание. Свежайшие новости каждый час.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h5>Рубрики</h5>
+        <ul>
+          <li><a href="#">Мировые новости</a></li>
+          <li><a href="#">Технологии</a></li>
+          <li><a href="#">Экономика</a></li>
+          <li><a href="#">Наука</a></li>
+          <li><a href="#">Спорт</a></li>
+          <li><a href="#">Культура</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Редакция</h5>
+        <ul>
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Команда</a></li>
+          <li><a href="#">Контакты</a></li>
+          <li><a href="#">Реклама</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Сервисы</h5>
+        <ul>
+          <li><a href="#">Предложить новость</a></li>
+          <li><a href="#">RSS-лента</a></li>
+          <li><a href="#">Рассылка</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Аккаунт</h5>
+        <ul>
+          <li><a href="#">Войти</a></li>
+          <li><a href="#">Регистрация</a></li>
+          <li><a href="#">Панель управления</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fresh News · Все права защищены</span>
+      <span>Политика конфиденциальности · Пользовательское соглашение</span>
+    </div>
+  </footer>
+
+</body>
+</html>

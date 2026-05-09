@@ -1,0 +1,13 @@
+en:
+  application:
+    navbar:
+      title: "Fresh News"
+      worldnews: "World News"
+      today: "Today"
+      sendusatip: "Send us a tip"
+      admin: "Admin"
+      login: "Log in"
+      exit: "Exit"
+      signup: "Register"
+  
+  
